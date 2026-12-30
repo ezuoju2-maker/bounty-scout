@@ -29,7 +29,8 @@ def main():
     else:
         try:
             comps = fetch_competitions()
-            source = f"make.fun 公开 API（status=open，全部分页共 {len(comps)} 场）"
+            stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            source = f"make.fun 公开 API（status=open，全部分页共 {len(comps)} 场；抓取时间 {stamp}）"
         except Exception as e:
             print(f"[warn] 抓取失败（{e}），降级样例数据")
             comps, source = SAMPLE, "内置样例数据（SAMPLE，真实 API 抓取失败降级）"
