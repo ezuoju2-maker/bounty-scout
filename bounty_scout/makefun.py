@@ -36,7 +36,7 @@ def fetch_page(url, headers):
             return _get(url, headers)
         except Exception as e:  # 网络/TLS/5xx 一视同仁，退避后再试
             last = e
-            if attempt + 1 < RUTRIES:
+            if attempt + 1 < RETRIES:
                 time.sleep(BACKOFF ** attempt)
     raise last
 
